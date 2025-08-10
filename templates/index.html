@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>eCourts Case Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #555;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        select:focus {
+            border-color: #4a90e2;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: #4a90e2;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #357abd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <H1><CENTer>FARIDABAD COURT COMPLEX</CENTer></H1>
+        <h1>Search Case Details</h1>
+        <form method="POST">
+            <label for="case_number">Case Number:</label>
+            <input type="text" id="case_number" name="case_number" value="123" required />
+
+            <label for="case_type">Case Type:</label>
+            <select id="case_type" name="case_type" required>
+                <option value="Civil Suit" selected>Civil Suit</option>
+                <option value="Criminal">Criminal</option>
+                <option value="Civil Appeal">Civil Appeal</option>
+                <option value="Criminal Appeal">Criminal Appeal</option>
+                <option value="Miscellaneous">Miscellaneous</option>
+                <!-- Add more as needed -->
+            </select>
+
+            <label for="year">Year:</label>
+            <select id="year" name="year" required>
+                <!-- Example: last 10 years -->
+                <option value="2023" selected>2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+                <option value="2014">2014</option>
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</body>
+</html>

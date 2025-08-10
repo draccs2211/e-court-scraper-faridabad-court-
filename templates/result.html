@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Search Result</title>
+</head>
+<body>
+    <h1>Case Search Result</h1>
+    <p><strong>Status:</strong> {{ data.status }}</p>
+    <p><strong>Case Number:</strong> {{ data.case_number }}</p>
+    <p><strong>Case Type:</strong> {{ data.case_type }}</p>
+    <p><strong>Year:</strong> {{ data.year }}</p>
+    <p><strong>Timestamp:</strong> {{ data.timestamp }}</p>
+
+    {% if data.details %}
+    <h2>Details:</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, value in data.details.items() %}
+            <tr>
+                <td>{{ key }}</td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <p><a href="{{ url_for('index') }}">Search Again</a></p>
+
+    <p>Raw JSON result saved as: <a href="{{ url_for('static', filename=filename) }}">{{ filename }}</a></p>
+</body>
+</html>
